@@ -36,7 +36,7 @@ class GuardLMS_Pusher {
 	/**
 	 * Collect the inventory and push it to GuardLMS.
 	 *
-	 * @return true|WP_Error True on a 2xx response, or WP_Error on any failure.
+	 * @return true|WP_Error True on a non-stale 2xx response, or WP_Error on any failure.
 	 */
 	public static function push() {
 		$baseurl  = (string) GuardLMS_Options::get( 'baseurl' );
@@ -122,6 +122,17 @@ class GuardLMS_Pusher {
 					$code
 				),
 				array( 'code' => $code )
+			);
+		}
+
+		// GuardLMS returns HTTP 200 even when a newer snapshot won the race.
+		$receipt = json_decode( (string) $response['body'], true );
+		if ( true === ( $receipt['data']['stale'] ?? null ) ) {
+			GuardLMS_Connect_Manager::note_auth_accepted();
+
+			return new WP_Error(
+				'guardlms_pushstale',
+				__( 'GuardLMS already has a newer inventory. Check the server clock and retry.', 'guardlms' )
 			);
 		}
 

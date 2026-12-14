@@ -91,12 +91,12 @@ public static function post( string $url, string $json_body, array $headers = []
 ```
 ### GuardLMS_Pusher  (includes/class-guardlms-pusher.php)
 ```
-public static function push()   // returns true on success (2xx) OR WP_Error on failure
+public static function push()   // returns true on success (non-stale 2xx) OR WP_Error on failure
 ```
 Logic: read baseurl+pushpath (Options) + key (Credentials). If key/baseurl empty -> WP_Error('guardlms_notconfigured').
 Degraded-push guard: require_once ABSPATH.'wp-admin/includes/plugin.php'; if $wp_version empty -> WP_Error. Build payload;
 plugincount = payload count. If last_plugincount>0 && plugincount===0 -> WP_Error('guardlms_degraded') (implausible drop; do not overwrite). endpoint = rtrim(baseurl,'/').'/'.ltrim(pushpath,'/'). Bearer auth header.
-On WP_Error transport -> return it. On http<200||>=300 -> WP_Error('guardlms_pushhttp', code); if code===422 message must name registered vs actual siteurl. On 2xx -> Options::update(['lastpush'=>time(),'lastpushstatus'=>code,'last_plugincount'=>plugincount]); return true.
+On WP_Error transport -> return it. On http<200||>=300 -> WP_Error('guardlms_pushhttp', code); if code===422 message must name registered vs actual siteurl. On 2xx with data.stale === true -> WP_Error(guardlms_pushstale), preserving the last successful push. On other 2xx -> Options::update(['lastpush'=>time(),'lastpushstatus'=>code,'last_plugincount'=>plugincount]); return true.
 
 ### GuardLMS_Cron  (includes/class-guardlms-cron.php)
 ```
