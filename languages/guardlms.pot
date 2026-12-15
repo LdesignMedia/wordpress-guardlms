@@ -380,6 +380,10 @@ msgstr ""
 msgid "GuardLMS rejected the push (HTTP %d)."
 msgstr ""
 
+#: includes/class-guardlms-pusher.php:135
+msgid "GuardLMS already has a newer inventory. Check the server clock and retry."
+msgstr ""
+
 #: includes/class-guardlms-sdk-client.php:99
 msgid "Unknown GuardLMS real-time action."
 msgstr ""
