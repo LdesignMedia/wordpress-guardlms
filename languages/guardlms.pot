@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: GuardLMS 0.2.2\n"
+"Project-Id-Version: GuardLMS 0.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/guardlms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -378,6 +378,10 @@ msgstr ""
 #: includes/class-guardlms-pusher.php:111
 #, php-format
 msgid "GuardLMS rejected the push (HTTP %d)."
+msgstr ""
+
+#: includes/class-guardlms-pusher.php:135
+msgid "GuardLMS already has a newer inventory. Check the server clock and retry."
 msgstr ""
 
 #: includes/class-guardlms-sdk-client.php:99

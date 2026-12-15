@@ -4,7 +4,7 @@ Tags: security, cve, monitoring, vulnerability
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -168,6 +168,10 @@ outgoing payload data. You may alternatively define `GUARDLMS_PUSH_KEY` as a con
 entirely.
 
 == Changelog ==
+
+= 0.2.3 =
+* Preserve the last successful push time, status and plugin count when GuardLMS
+  ignores an older inventory. The plugin now reports the skipped update.
 
 = 0.2.2 =
 * Settings screen styling and the "Replace SDK key" confirmation are now a
