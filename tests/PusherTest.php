@@ -213,9 +213,20 @@ final class PusherTest extends AbstractGuardLMSTestCase {
 
 	// --- Success (AC3) -------------------------------------------------------
 
+	public function test_stale_receipt_preserves_last_success(): void {
+		$this->stubEnvironment( array(), 'valid-key', $this->samplePlugins() );
+		$this->stubHttpResponse( 200, '{"data":{"stale":true,"components_upserted":0}}' );
+
+		$result = GuardLMS_Pusher::push();
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'guardlms_pushstale', $result->get_error_code() );
+		$this->assertSame( array(), $this->settingsWrites() );
+	}
+
 	public function test_success_stores_status_and_returns_true(): void {
 		$this->stubEnvironment( array(), 'valid-key', $this->samplePlugins() );
-		$this->stubHttpResponse( 200, '{"ok":true}' );
+		$this->stubHttpResponse( 200, '{"data":{"stale":false}}' );
 
 		$result = GuardLMS_Pusher::push();
 
